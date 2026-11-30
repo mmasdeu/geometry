@@ -176,10 +176,10 @@ of these happens:
 · `A` and `C` are on opposite sides of `ℓ`, or
 · `B` and `C` are on opposite sides of `ℓ`.
 ```
-     C
+     B
     / \
  ──/───\── ℓ     (ℓ cuts the triangle ABC
-  A     B         through exactly two sides)
+  A     C         through exactly two sides)
 ```
 -/
 TheoremDoc IncidencePlane.pasch as "pasch" in "PSep"
