@@ -40,6 +40,8 @@ Conclusion
 
 If you're in 'Raw code' mode , click on the beginning of the line `rw` and move your cursor left and right with the arrow keys.
 Notice how the goal changes. You can inspect Lean's state (hypotheses and goal) at every line of your proof. Can you spot exactly where the goal changes?
+
+There are at least two ways to prove the goal. Can you prove the goal using the `assumption` tactic? How about without the `assumption` tactic?
 "
 
 NewTactic rw
