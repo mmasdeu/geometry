@@ -8,16 +8,18 @@ Level 2
 Title "The `rw` (rewrite) tactic"
 TheoremTab "∈"
 Introduction "
-Next up is `rw` (short for rewrite). Rewriting is one of the most basic proof methods:
-if two things are equal, you can swap one for the other.
+Next up is `rw`, which stands for rewrite.
 
-For example, if `h : A = B` is in your local context (that is, a proof of `A = B`)
-and your goal contains some `A`s, then `rw [h]` turns them all into `B`s.
+If you know that `A = B`, then anything involving `A` can be replaced with `B` instead.
 
-Look at the local context: `A`, `B` and `C` are points of the plane `Ω`. We want to prove that if $A = B$
-and $B = C$, then $A = C$.
+For example, if `h : A = B` is in your local context, then `rw [h]` replaces every `A` in the goal with `B`.
 
-Try a sequence of rewrite steps by typing them in the box below.
+Look at the local context: `A`, `B` and `C` are points of the plane `Ω`. We want to prove that if `A = B`
+and `B = C`, then `A = C`.
+
+Try applying the rewrite rules one at a time. Enter a tactic and click Execute in (the default) Typewriter mode. 
+
+In Lean4, the `rw` tactic automatically closes a goal if the rewrite results in a trivial identity like `C = C`. 
 "
 
 open Set IncidencePlane
@@ -36,9 +38,8 @@ Conclusion
 "
 # Exploring your proof
 
-If you're in 'Editor mode', click on the line `rw [h1]` and move your cursor around with the arrow keys.
-Go up and down and watch the goal change. You can inspect Lean's state at every line of the proof
-(hypotheses and goal). Can you spot exactly where the goal changes?
+If you're in 'Raw code' mode , click on the beginning of the line `rw` and move your cursor left and right with the arrow keys.
+Notice how the goal changes. You can inspect Lean's state (hypotheses and goal) at every line of your proof. Can you spot exactly where the goal changes?
 "
 
 NewTactic rw
