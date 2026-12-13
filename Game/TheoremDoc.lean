@@ -65,7 +65,7 @@ If two different points `P` and `Q` are on a line `ℓ`, then `ℓ` is *the* lin
 ```
  ──P────Q──── ℓ
 ```
-Handy with `rw`: `rw [incidence h1 h2 h3]`, where `h1 : P ∈ ℓ`, `h2 : Q ∈ ℓ` and `h3 : P ≠ Q`.
+Handy with `rw`: `rw [incidence h1 h2 h3]`, where `h1 : P ≠ Q`, `h2 : P ∈ ℓ` and `h3 : Q ∈ ℓ`.
 -/
 TheoremDoc IncidencePlane.incidence as "incidence" in "Axioms"
 
