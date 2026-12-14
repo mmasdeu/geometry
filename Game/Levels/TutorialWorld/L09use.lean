@@ -17,10 +17,11 @@ The goal will look like `⊢ ∃ x, P x`, where `∃` reads *there exists* and
 That's where `use` comes in. If you know that an object `a` satisfies `P`, then `use a`
 turns the goal into `⊢ P a`.
 
-In the example below, we need a line containing a given point $P$. Any line will do, for instance
-the one given by the axiom `line_through P P`. It looks a bit odd, but the axiom always
-gives us a line through the two given points, even if they're the same one. That's fine for us.
-Type `use line_through P P` and then finish with tactics you already know.
+In this example, we need a line through two given points $P$ and $Q$. The function
+`line_through P Q` supplies a line through both points; `line_through_left` and
+`line_through_right` are the axioms that guarantee this.
+Type `use line_through P Q`. Then use `constructor` to split the two membership goals,
+and finish with tactics you already know.
 "
 
 variable {Ω : Type} [IncidencePlane Ω] --hide
@@ -28,9 +29,11 @@ variable {Ω : Type} [IncidencePlane Ω] --hide
 /--
 Find a line that contains the point $P$.
 -/
-Statement (P : Ω) :
-∃ ℓ : Line Ω, P ∈ ℓ := by
-  use line_through P P
-  apply line_through_left
+Statement (P Q : Ω) :
+∃ ℓ : Line Ω, P ∈ ℓ ∧ Q ∈ ℓ := by
+  use line_through P Q
+  constructor
+  · apply line_through_left
+  · apply line_through_right
 
 NewTactic use

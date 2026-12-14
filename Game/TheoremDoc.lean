@@ -29,7 +29,7 @@ DefinitionDoc UnicodeTable as "Unicode Table"
 
 
 /--
-The line through `A` and `B`. (It's only meant to be the right line when `A ≠ B`.)
+The line assigned to the pair `A`, `B`. If `A ≠ B`, the `incidence` axiom says it is the unique line containing both.
 -/
 DefinitionDoc IncidencePlane.line_through as "line_through A B"
 
